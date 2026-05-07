@@ -1,0 +1,86 @@
+<html>
+<head>
+    <title>Budget List</title> <!--HTML title-->
+    <!--Adding CSS for HTML-->
+    <style> 
+        .h11 {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .form1 {
+            text-align: center;
+            background-color: lightsteelblue;
+            padding: 30px;
+            margin: 0 auto;
+            width: 50%;
+            border-radius: 10px;
+        }
+
+        .h21 {
+            text-align: center;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <br>
+    <h1 class="h11">
+        <marquee direction="right" scrollamount="15">Welcome!</marquee> <!--For moving text from left to right-->
+    </h1>
+    <hr>
+
+    <form class="form1" onsubmit="event.preventDefault(); validateLogin();"> <!--onsubmit will be triggered once the user clicks the submit button-->
+        <h2>Hello, please enter your username and password</h2>
+        
+        <label>Username</label><br>
+        <input type="text" id="username" required><br><br><br>
+
+        <label>Password</label><br>
+        <input type="password" id="password" required><br><br>
+
+        <input type="checkbox" id="showPassword" onclick="togglePassword()"> Show Password <!--Show password field-->
+        <br><br><br>
+
+        <button type="submit" class="button2">Login</button><br><br>
+    </form>
+
+    <script>
+        function validateLogin() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            const users = {
+                user1: "user1@123",
+                user2: "user2@123",
+                user3: "user3@123",
+                user4: "user4@123"
+            };
+
+            if (users.hasOwnProperty(username)) {
+                if (users[username] === password) {
+                    alert("Login successful!");
+                    if (username === "user1" || username === "user2") {
+                        window.location.href = "page1.html";
+                    } else if (username === "user3" || username === "user4") {
+                        window.location.href = "page2.html";
+                    }
+                } else {
+                    alert("Incorrect password.");
+                }
+            } else {
+                alert("No username found.");
+            }
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+        }
+    </script>
+</body>
+</html>
